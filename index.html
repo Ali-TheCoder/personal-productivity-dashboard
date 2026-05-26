@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+        <header>
+            <h1>My Workspace</h1>
+        </header>
+
+        <section class="glass-panel pomodoro-section">
+            <h2>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                </svg>
+                Focus Timer
+            </h2>
+            <div class="timer-modes">
+                <button class="mode-btn active" data-mode="pomodoro" data-time="1500">Pomodoro</button>
+                <button class="mode-btn" data-mode="short" data-time="300">Short Break</button>
+                <button class="mode-btn" data-mode="long" data-time="900">Long Break</button>
+            </div>
+            <div class="timer-display-container">
+                <svg class="timer-svg" viewBox="0 0 100 100">
+                    <circle class="timer-circle-bg" cx="50" cy="50" r="45" />
+                    <circle class="timer-circle-progress" id="timer-progress" cx="50" cy="50" r="45" />
+                </svg>
+                <div class="timer-text" id="timer-display">25:00</div>
+            </div>
+            <div class="timer-controls">
+                <button class="btn-primary" id="timer-start">Start</button>
+                <button class="btn-secondary" id="timer-reset">Reset</button>
+            </div>
+        </section>
+
+        <section class="kanban-section">
+            <div class="glass-panel kanban-column" data-status="todo">
+                <div class="column-header">
+                    <span class="column-title">To Do</span>
+                    <span class="task-count" id="count-todo">0</span>
+                </div>
+                <div class="kanban-input-zone">
+                    <input type="text" class="kanban-input" id="input-todo" placeholder="Add a task...">
+                    <button class="btn-add-task" data-target="todo">+</button>
+                </div>
+                <div class="task-list" id="list-todo"></div>
+            </div>
+
+            <div class="glass-panel kanban-column" data-status="inprogress">
+                <div class="column-header">
+                    <span class="column-title">In Progress</span>
+                    <span class="task-count" id="count-inprogress">0</span>
+                </div>
+                <div class="task-list" id="list-inprogress"></div>
+            </div>
+
+            <div class="glass-panel kanban-column" data-status="done">
+                <div class="column-header">
+                    <span class="column-title">Done</span>
+                    <span class="task-count" id="count-done">0</span>
+                </div>
+                <div class="task-list" id="list-done"></div>
+            </div>
+        </section>
+
+        <section class="glass-panel habit-section">
+            <div class="habit-header-zone">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                        <polyline points="22 4 12 14.01 9 11.01" />
+                    </svg>
+                    Habit Tracker
+                </h2>
+                <div class="habit-input-form">
+                    <input type="text" class="kanban-input" id="input-habit" placeholder="New habit...">
+                    <button class="btn-primary" id="btn-add-habit"
+                        style="padding: 0.5rem 1rem; font-size:0.875rem;">Add</button>
+                </div>
+            </div>
+
+            <div class="habit-progress-container">
+                <div class="habit-progress-bar-bg">
+                    <div class="habit-progress-bar-fill" id="habit-progress-fill"></div>
+                </div>
+                <div class="habit-progress-text" id="habit-progress-text">Today: 0%</div>
+            </div>
+
+            <div class="habits-container" id="habits-wrapper"></div>
+        </section>
+    </div>
+
+    <script src="app.js" defer></script>
+</body>
+
+</html>
